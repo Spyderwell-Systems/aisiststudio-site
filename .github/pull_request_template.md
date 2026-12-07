@@ -12,7 +12,7 @@ Describe the concrete problem and resulting behavior.
 
 ## Standards review
 
-Use [the review checklist](../docs/REVIEW-CHECKLIST.md). Replace each NOT RUN with PASS, FAIL, NOT RUN or N/A, with evidence and a reason for every N/A. Checks must match the revision above.
+Use [the review checklist](https://github.com/Spyderwell-Systems/aisiststudio-site/blob/main/docs/REVIEW-CHECKLIST.md). Replace each NOT RUN with PASS, FAIL, NOT RUN or N/A, with evidence and a reason for every N/A. Checks must match the revision above.
 
 | Check | Result | Evidence or reason and next action |
 | --- | --- | --- |
