@@ -1,0 +1,3 @@
+# Automated review — AIsist Studio
+
+Adapted from Spyderwell revision 2809530. GitHub Actions uses Ubuntu 24.04, Node 22, Playwright 1.51.1, axe-core 4.10.3 and Nu validator (latest release; pinning remains a follow-up). Tests cover required source files, homepage at 1440/390/320px, local assets and anchors, contact links, redirect source and local vCard structure, accessibility scans and no-JavaScript visibility. External destinations and actual vCard import are not tested. No mail is sent. Evidence retained for 14 days. Manual review remains mandatory; a successful job does not establish WCAG compliance.
