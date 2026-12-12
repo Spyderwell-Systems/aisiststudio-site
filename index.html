@@ -557,15 +557,33 @@
 
   /* ─── FADE IN ─── */
   .fade-up {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
+    opacity: 1;
+    transform: none;
   }
   .fade-up.visible {
     opacity: 1;
     transform: none;
   }
 
+  /* Accessibility and narrow-screen corrections. */
+  :root { --accent: #a33d1e; }
+  .section-label { font-weight: 400; line-height: 1.6; }
+  .services-header .section-label { color: rgba(245,242,236,0.65); }
+  .services-tagline em, .service-num { color: #ef9979; }
+  .cta-copy p { color: var(--paper); }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media (max-width: 500px) {
+    .nav-inner { height: auto; min-height: 60px; flex-wrap: wrap; gap: 12px; padding: 12px 0; }
+    .nav-inner nav { flex-wrap: wrap; gap: 12px !important; }
+    .hero, .for-who, .how { grid-template-columns: minmax(0,1fr); }
+    .hero-stat-row { flex-wrap: wrap; gap: 1rem; }
+    .footer-left { flex-wrap: wrap; gap: .75rem; }
+    .btn-light { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -580,10 +598,11 @@
     <nav style="display:flex;align-items:center;gap:2rem;">
       <a href="#services">Services</a>
       <a href="#how">How it works</a>
-      <a class="nav-cta" href="mailto:hello@aisiststudio.com?subject=Start a build">Start a build →</a>
+      <a class="nav-cta" href="mailto:hello@aisiststudio.com?subject=Start%20a%20build">Start a build →</a>
     </nav>
   </div>
 </header>
+<main>
 
 <!-- HERO -->
 <section>
@@ -598,7 +617,7 @@
         A boutique studio that pairs human judgment with model power. Strategy, brand, copy, and lightweight builds — no fluff, no bloat, just outcomes.
       </p>
       <div class="hero-actions">
-        <a class="btn-primary" href="mailto:hello@aisiststudio.com?subject=Start a build with AIsist">Start a build</a>
+        <a class="btn-primary" href="mailto:hello@aisiststudio.com?subject=Start%20a%20build%20with%20AIsist">Start a build</a>
         <a class="btn-ghost" href="#services">See what we do</a>
       </div>
     </div>
@@ -642,7 +661,7 @@
 <!-- FOR WHO -->
 <section id="who">
   <div class="for-who">
-    <p class="section-label fade-up">Built for</p>
+    <h2 class="section-label fade-up">Built for</h2>
     <div class="who-list">
       <div class="who-item fade-up">
         <h3>Founders moving fast</h3>
@@ -670,7 +689,7 @@
 <section id="services" class="services">
   <div class="services-inner">
     <div class="services-header">
-      <p class="section-label">What we do</p>
+      <h2 class="section-label">What we do</h2>
       <p class="services-tagline">Six tracks. One studio. Everything <em>ships.</em></p>
     </div>
 
@@ -712,7 +731,7 @@
 <!-- HOW -->
 <section id="how">
   <div class="how">
-    <p class="section-label fade-up">How it works</p>
+    <h2 class="section-label fade-up">How it works</h2>
     <div class="how-steps">
       <div class="how-step fade-up">
         <span class="step-n">01</span>
@@ -753,11 +772,12 @@
       <h2>Ready to build something?</h2>
       <p>One email starts the whole thing. Based in Chic's Beach, VA — working remote-first.</p>
     </div>
-    <a class="btn-light" href="mailto:hello@aisiststudio.com?subject=Start a build with AIsist">hello@aisiststudio.com →</a>
+    <a class="btn-light" href="mailto:hello@aisiststudio.com?subject=Start%20a%20build%20with%20AIsist">hello@aisiststudio.com →</a>
   </div>
 </section>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="footer-inner">
     <div class="footer-left">
@@ -777,17 +797,7 @@
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Intersection observer for fade-up
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  // Content remains visible without JavaScript; no entrance animation required.
 </script>
 
 </body>

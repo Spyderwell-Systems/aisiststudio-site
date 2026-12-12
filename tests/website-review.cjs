@@ -92,6 +92,10 @@ async function check(name, fn) {
           assert(response && response.ok());
           assert(await page.locator('h1').isVisible());
           assert(await page.locator('nav a[href="#services"]').isVisible());
+          for (const el of await page.locator('.fade-up').all()) {
+            assert(await el.evaluate(node => getComputedStyle(node).opacity === '1'),
+              'Core content hidden without JavaScript');
+          }
         } finally { await page.close(); }
       });
     }
