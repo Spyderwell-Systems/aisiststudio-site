@@ -1,0 +1,61 @@
+name: Website review
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: website-review-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    name: Static website checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated review tools
+        id: browser_setup
+        run: |
+          mkdir -p "$RUNNER_TEMP/website-review"
+          npm install --prefix "$RUNNER_TEMP/website-review" --no-audit --no-fund playwright@1.51.1 axe-core@4.10.3
+          "$RUNNER_TEMP/website-review/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check HTML with Nu validator
+        run: |
+          mkdir -p review-evidence
+          curl --fail --silent --show-error --location --retry 2 https://github.com/validator/validator/releases/latest/download/vnu.jar -o "$RUNNER_TEMP/vnu.jar"
+          java -jar "$RUNNER_TEMP/vnu.jar" --version
+          set +e
+          git ls-files -z -- "*.html" "*.htm" | xargs -0 -r java -jar "$RUNNER_TEMP/vnu.jar" --format json 2>review-evidence/html-validation.json
+          validator_status=$?
+          set -e
+          cat review-evidence/html-validation.json
+          exit "$validator_status"
+      - name: Browser checks
+        if: ${{ !cancelled() && steps.browser_setup.outcome == 'success' }}
+        env:
+          REVIEW_MODULES: ${{ runner.temp }}/website-review/node_modules
+        run: |
+          mkdir -p review-evidence
+          python3 -m http.server 8765 --bind 127.0.0.1 >review-evidence/server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/website-review.cjs
+      - name: Retain review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-review-${{ github.sha }}
+          path: review-evidence/
+          retention-days: 14
+          if-no-files-found: warn
