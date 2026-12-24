@@ -33,15 +33,15 @@ async function check(name, fn) {
       } finally { await page.close(); }
     });
     for (const route of routes) {
-      for (const width of [1440, 390, 320]) {
-        const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+      for (const [width, height] of [[1440,900], [1024,768], [768,1024], [390,844], [390,500], [320,568], [844,390]]) {
+        const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
         const errors = [];
         page.on('pageerror', e => errors.push(e.message));
         await page.route('**/*', r => {
           const u = new URL(r.request().url());
           return u.origin === origin || u.protocol === 'data:' ? r.continue() : r.abort();
         });
-        const name = route.replace(/[^a-z0-9]/gi, '_') + '-' + width;
+        const name = route.replace(/[^a-z0-9]/gi, '_') + '-' + width + 'x' + height;
         await check(name + ' load and layout', async () => {
           const response = await page.goto(origin + route);
           assert(response && response.ok(), 'Page did not load');
@@ -49,6 +49,17 @@ async function check(name, fn) {
           assert(await page.title(), 'Missing title');
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal overflow');
           assert.deepEqual(errors, [], 'Runtime errors');
+        });
+        await check(name + ' decorative hero prioritization', async () => {
+          const hidden = width < 704 || (height <= 512 && width <= 1040);
+          const hero = page.locator('.hero-image');
+          assert.equal(await hero.isVisible(), !hidden, 'Decorative hero visibility mismatch');
+          const background = await hero.evaluate(el => getComputedStyle(el).backgroundImage);
+          if (hidden) assert.equal(background, 'none', 'Decorative hero image is still requested by CSS');
+          else {
+            assert(background.includes('hero.webp'), 'Desktop hero missing');
+            assert((await page.request.get(origin + '/assets/aisiststudio/hero.webp')).ok());
+          }
         });
         await check(name + ' accessibility scan', async () => {
           await page.addScriptTag({ path: axe });
