@@ -1,6 +1,6 @@
-# Spyderwell Web Standards v1.0 (Draft)
+# Spyderwell Web Standards v1.1 (Draft)
 
-Status: proposed; review before merge. Applies to Spyderwell web properties, not necessarily automation repositories.
+Status: proposed; four-gate revision 2026-12-24; review before merge. Applies to Spyderwell web properties, not necessarily automation repositories.
 
 ## Principles
 - Prefer progressive enhancement, semantic HTML, native browser capabilities and minimal dependencies. Do not introduce a framework without a documented need.
@@ -15,15 +15,16 @@ Status: proposed; review before merge. Applies to Spyderwell web properties, not
 - Optimize images/fonts and test Core Web Vitals: LCP <=2.5s, INP <=200ms, CLS <=0.1 at p75 where field data exists. Do not claim a score without measurement.
 - Document actual Netlify settings, domain/DNS ownership, build/publish directory, environment variables by name only, and rollback process; do not infer settings from repository files.
 
-## Review gates
+## Four independent verification gates
 
-The operational checklist is [REVIEW-CHECKLIST.md](REVIEW-CHECKLIST.md). Complete its full result matrix for every update and monthly website review. A successful preview deployment does not establish standards compliance. See its evidence requirements, explicit exceptions and release decision rules.
+Complete [REVIEW-CHECKLIST.md](REVIEW-CHECKLIST.md) against the exact revision before release and in monthly reviews. All four gates require separate evidence; a successful deploy, syntax check, screenshot or absence of overflow cannot substitute for another gate.
 
-1. Source formatting and HTML validation.
-2. Link, image alt text, heading and metadata review.
-3. Keyboard navigation, focus, contrast and reduced-motion review; automated accessibility scan plus manual checks.
-4. Mobile and desktop visual comparison, including no-JS behavior.
-5. Netlify preview verification and explicit approval before merging/deploying.
+1. **Technical** — readable source, HTML/CSS/JS validation, links/assets, semantics and metadata, functionality, keyboard/focus, accessibility (manual and automated), contrast, reduced motion, no-JS, performance and preview configuration.
+2. **Visual** — inspect rendered screenshots of every affected route from header to footer, including expanded/collapsed states. Review grid occupancy, orphaned cards, shared alignment, type hierarchy, line lengths, spacing, contrast, proportions and actionable targets. Compare like components and preserve intentional brand differences. Record viewport, browser, screenshot/section evidence and defects; DOM inspection alone is insufficient.
+3. **Responsive** — inspect representative wide desktop (1440px), laptop (1024px), tablet (768px), and narrow mobile (390px and 320px) layouts; test breakpoint transitions, long text, zoom/reflow, touch targets, sticky navigation and anchor visibility. Use actual rendered widths, record browser/device or emulation and capture evidence. Test relevant mobile Safari where available; emulation is not a real-device test.
+4. **Information design** — identify audience and primary action; BLUF (bottom line up front), meaningful headings, progressive disclosure, clear navigation, scanning order, concise copy, and elimination of redundant labels or filler. Ensure action labels match destinations and deeper content remains accessible. Verify facts and dates; do not invent claims.
+
+Record PASS, FAIL, NOT RUN or justified N/A for every checklist row. Applicable failures or unrun checks block readiness unless the owner explicitly accepts named exceptions for that revision. Keep readiness, approval, merge, deployment and live verification separate.
 
 ## Commenting and learning
 Comments should explain intent, non-obvious tradeoffs and browser constraints, not restate syntax. Record architectural decisions in docs/DECISIONS.md. Include concise educational notes where they clarify HTML/CSS/JS choices.

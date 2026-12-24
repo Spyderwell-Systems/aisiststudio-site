@@ -16,10 +16,13 @@ No blank results, assumed passes, or blanket “preview passed” claims. A succ
 
 ## Required review matrix
 
+Group checks under the four independent gates. Record a separate outcome for each gate: PASS only if every applicable row passes; FAIL if any row fails; NOT RUN if incomplete and no failure; N/A only when every row is demonstrably inapplicable.
+
 | Check | Required evidence | Result |
 | --- | --- | --- |
-| Scope and source | Review diff; readable source; preserve intended copy, routes, brand and unrelated changes; no conflict markers or secrets. | NOT RUN |
+| **Technical — scope and source** | Review diff; readable source; preserve intended copy, routes, brand and unrelated changes; no conflict markers or secrets. | NOT RUN |
 | HTML validation | A named HTML validator and its output for affected pages; explain remaining errors or warnings. | NOT RUN |
+| CSS and JavaScript validation | Named parser/linter or validator and console/behavior checks; identify limitations. | NOT RUN |
 | Links and assets | Internal links and anchors, images, stylesheets, scripts and meaningful external destinations resolve as expected. | NOT RUN |
 | Semantics and metadata | Landmarks, heading hierarchy, labels, alt text, titles, descriptions, canonical URLs, JSON-LD, robots and sitemap agree with the site. | NOT RUN |
 | Interaction behavior | Primary paths, search, filters, empty states, reset and error handling work. | NOT RUN |
@@ -29,10 +32,12 @@ No blank results, assumed passes, or blanket “preview passed” claims. A succ
 | Automated accessibility | Name the scanner, revision, pages, rule scope and unresolved findings. Automated results alone do not establish WCAG compliance. | NOT RUN |
 | Contrast and text | Measure relevant text/control contrast and check zoom, readability and focus indicators against the WCAG 2.2 AA target. | NOT RUN |
 | Reduced motion | Check the reduced-motion preference against any animation and transitions; record N/A if no relevant motion exists. | NOT RUN |
-| Desktop and mobile | Inspect representative wide/narrow layouts and zoom for clipping, overflow, hidden navigation, touch targets and readable content; record viewport sizes. | NOT RUN |
 | No JavaScript | Disable JavaScript and verify core content and navigation remain usable; interactive-only controls must fail understandably. | NOT RUN |
 | Deployment and configuration | Verify preview revision, HTTP/TLS, redirects and relevant headers; inspect actual Netlify/DNS settings before changing them. Do not infer provider ownership from hosting. | NOT RUN |
 | Performance | Check relevant load/interaction/layout-shift evidence; distinguish lab measurements from field data and record tools and scope. | NOT RUN |
+| **Visual — page composition** | Render and inspect each affected route from header to footer; screenshot evidence at a recorded viewport, including interactive states. Check grid occupancy, alignment, consistent headings, spacing, line length, proportions, contrast and emphasis; compare peers. | NOT RUN |
+| **Responsive — viewport matrix** | Render and inspect 1440, 1024, 768, 390 and 320 CSS px representative widths; record actual sizes/browser and screenshots. Check breakpoint transitions, reflow/zoom, touch targets, sticky navigation, anchors, clipping and overflow; distinguish emulation from real-device checks. | NOT RUN |
+| **Information design — BLUF and structure** | Inspect visible reading order, purpose, key action, meaningful headings, concise labels, progressive disclosure, redundancy, link intent and factual accuracy; cite examples and check expanded states. | NOT RUN |
 
 Add an evidence and follow-up column when completing the matrix. Keep a row for every check so omissions stay visible. For documentation-only changes, runtime rows may be N/A with a concrete explanation that no served page, style, script, asset, dependency or deployment configuration changed. An automated PR notification is not a substitute for completing the matrix.
 
