@@ -32,6 +32,50 @@ async function check(name, fn) {
         assert(body.includes('BEGIN:VCARD') && body.includes('END:VCARD'));
       } finally { await page.close(); }
     });
+    await check('Native inquiry validation and POST (intercepted; no live submission)', async () => {
+      const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
+      try {
+        let captured = null;
+        await page.route(origin + '/thank-you/', async route => {
+          if (route.request().method() === 'POST') {
+            captured = new URLSearchParams(route.request().postData());
+            await route.fulfill({status:200, contentType:'text/html',
+              body: fs.readFileSync('thank-you/index.html','utf8')});
+          } else await route.continue();
+        });
+        await page.goto(origin + '/#contact');
+        const form = page.locator('form[name="studio-inquiry"]');
+        assert.equal(await form.getAttribute('data-netlify'), 'true');
+        assert.equal(await form.getAttribute('netlify-honeypot'), 'bot-field');
+        await form.getByRole('button', {name:'Send inquiry'}).click();
+        assert.equal(captured, null, 'Blank form submitted');
+        await form.getByLabel('Your name').fill('Pilot Test');
+        await form.getByLabel('Email address').fill('not-an-email');
+        await form.getByLabel('Tell us about your project').fill('Local regression test only.');
+        await form.getByRole('button', {name:'Send inquiry'}).click();
+        assert.equal(captured, null, 'Invalid email submitted');
+        await form.getByLabel('Email address').fill('pilot@example.com');
+        await form.getByLabel('What do you need?').selectOption('website');
+        await form.getByRole('button', {name:'Send inquiry'}).click();
+        assert.equal(captured, null, 'Form submitted without consent');
+        await form.getByRole('checkbox').check();
+        await Promise.all([
+          page.waitForURL('**/thank-you/'),
+          form.getByRole('button', {name:'Send inquiry'}).click()
+        ]);
+        assert(captured, 'No native POST intercepted');
+        assert.equal(captured.get('form-name'), 'studio-inquiry');
+        assert.equal(captured.get('email'), 'pilot@example.com');
+        assert.equal(captured.get('name'), 'Pilot Test');
+        assert.equal(captured.get('service'), 'website');
+        assert.equal(captured.get('message'), 'Local regression test only.');
+        assert.equal(captured.get('bot-field'), '');
+        assert.equal(captured.get('contact-consent'), 'yes');
+        assert.equal(captured.get('consent-version'), 'inquiry-v1');
+        assert(await page.getByRole('heading', {name:'Thank you.'}).isVisible());
+        assert(await page.getByRole('link', {name:'Back to the Studio'}).isVisible());
+      } finally { await page.close(); }
+    });
     for (const route of routes) {
       for (const [width, height] of [[1440,900], [1024,768], [768,1024], [390,844], [390,500], [320,568], [844,390]]) {
         const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
