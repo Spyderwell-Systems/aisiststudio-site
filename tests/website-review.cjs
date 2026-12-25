@@ -33,9 +33,13 @@ async function check(name, fn) {
       } finally { await page.close(); }
     });
     await check('Native inquiry validation and POST (intercepted; no live submission)', async () => {
-      const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
+      const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}, reducedMotion:'reduce'});
       try {
         let captured = null;
+        await page.route('**/*', r => {
+          const u = new URL(r.request().url());
+          return u.origin === origin || u.protocol === 'data:' ? r.continue() : r.abort();
+        });
         await page.route(origin + '/thank-you/', async route => {
           if (route.request().method() === 'POST') {
             captured = new URLSearchParams(route.request().postData());
@@ -46,22 +50,22 @@ async function check(name, fn) {
         await page.goto(origin + '/#contact');
         const form = page.locator('form[name="studio-inquiry"]');
         assert.equal(await form.getAttribute('data-netlify'), 'true');
-        assert.equal(await form.getAttribute('netlify-honeypot'), 'bot-field');
-        await form.getByRole('button', {name:'Send inquiry'}).click();
+        assert.equal(await form.getAttribute('data-netlify-honeypot'), 'bot-field');
+        await form.getByRole('button', {name:'Send inquiry'}).press('Enter');
         assert.equal(captured, null, 'Blank form submitted');
         await form.getByLabel('Your name').fill('Pilot Test');
         await form.getByLabel('Email address').fill('not-an-email');
         await form.getByLabel('Tell us about your project').fill('Local regression test only.');
-        await form.getByRole('button', {name:'Send inquiry'}).click();
+        await form.getByRole('button', {name:'Send inquiry'}).press('Enter');
         assert.equal(captured, null, 'Invalid email submitted');
         await form.getByLabel('Email address').fill('pilot@example.com');
         await form.getByLabel('What do you need?').selectOption('website');
-        await form.getByRole('button', {name:'Send inquiry'}).click();
+        await form.getByRole('button', {name:'Send inquiry'}).press('Enter');
         assert.equal(captured, null, 'Form submitted without consent');
         await form.getByRole('checkbox').check();
         await Promise.all([
           page.waitForURL('**/thank-you/'),
-          form.getByRole('button', {name:'Send inquiry'}).click()
+          form.getByRole('button', {name:'Send inquiry'}).press('Enter')
         ]);
         assert(captured, 'No native POST intercepted');
         assert.equal(captured.get('form-name'), 'studio-inquiry');
