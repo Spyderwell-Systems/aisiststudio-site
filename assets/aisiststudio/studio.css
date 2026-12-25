@@ -123,3 +123,46 @@ h2 { font: 400 clamp(2.6rem, 5vw, 4.6rem)/1 var(--serif); letter-spacing: -0.02e
   .hero .kicker span { flex-basis: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Intake: native form controls, scoped to the existing contact section. */
+.contact-intake { align-items: start; }
+.contact-copy a { overflow-wrap: anywhere; text-underline-offset: 0.18em; }
+.inquiry-form { min-width: 0; display: grid; gap: 1rem; }
+.inquiry-field { display: grid; gap: 0.35rem; min-width: 0; }
+.inquiry-field label { font-weight: 600; font-size: 0.9rem; }
+.inquiry-pair { display: grid; gap: 1rem; min-width: 0; }
+.inquiry-consent { display: flex; align-items: start; gap: 0.6rem; font-size: 0.9rem; }
+.inquiry-consent input {
+  width: 1.2rem; height: 1.2rem; margin: 0.15rem 0 0; flex: none; accent-color: var(--ink);
+}
+.inquiry-field input, .inquiry-field select, .inquiry-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+.inquiry-field textarea { resize: vertical; }
+.contact-intake .inquiry-field p, .contact-intake .inquiry-privacy {
+  margin-top: 0;
+  max-width: none;
+  font-size: 0.85rem;
+}
+.inquiry-form :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+.inquiry-form .button { cursor: pointer; }
+.confirmation { padding-block: var(--section-space); }
+.confirmation p { max-width: 42ch; margin-bottom: 1.5rem; }
+@media (min-width: 44rem) {
+  .contact-intake { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem; }
+}
+
+@media (min-width: 62rem) {
+  .inquiry-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

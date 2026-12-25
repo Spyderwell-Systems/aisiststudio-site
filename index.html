@@ -91,12 +91,69 @@
     </section>
 
     <section id="contact" class="contact-section" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <div>
+      <div class="wrap contact-inner contact-intake">
+        <div class="contact-copy">
           <h2 id="contact-title">What are you<br><em>trying to build?</em></h2>
           <p>Share your goals, timeline and what you need.</p>
+          <p>Prefer email? <a href="mailto:hello@aisiststudio.com?subject=Project%20inquiry">hello@aisiststudio.com</a></p>
         </div>
-        <a class="button button-paper" href="mailto:hello@aisiststudio.com?subject=Project%20inquiry">hello@aisiststudio.com <span aria-hidden="true">↗</span></a>
+        <form class="inquiry-form" name="studio-inquiry" method="POST"
+          data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you/">
+          <input type="hidden" name="form-name" value="studio-inquiry">
+          <div hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+          <div class="inquiry-field">
+            <label for="inquiry-name">Your name (required)</label>
+            <input id="inquiry-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="inquiry-field">
+            <label for="inquiry-email">Email address (required)</label>
+            <input id="inquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="inquiry-pair">
+            <div class="inquiry-field">
+              <label for="inquiry-business">Business or organization (optional)</label>
+              <input id="inquiry-business" name="organization" type="text" autocomplete="organization" maxlength="160">
+            </div>
+            <div class="inquiry-field">
+              <label for="inquiry-website">Existing website (optional)</label>
+              <input id="inquiry-website" name="website" type="url" autocomplete="url" maxlength="300"
+                placeholder="https://">
+            </div>
+          </div>
+          <div class="inquiry-field">
+            <label for="inquiry-service">What do you need? (optional)</label>
+            <select id="inquiry-service" name="service">
+              <option value="">Select a service</option>
+              <option value="website">Website or digital presence</option>
+              <option value="brand">Brand or content</option>
+              <option value="workflow">Workflow or automation</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+          <div class="inquiry-pair">
+            <div class="inquiry-field">
+              <label for="inquiry-timeframe">Desired timeframe (optional)</label>
+              <input id="inquiry-timeframe" name="timeframe" type="text" maxlength="120">
+            </div>
+            <div class="inquiry-field">
+              <label for="inquiry-budget">Approximate budget (optional)</label>
+              <input id="inquiry-budget" name="budget" type="text" maxlength="120">
+            </div>
+          </div>
+          <div class="inquiry-field">
+            <label for="inquiry-message">Tell us about your project (required)</label>
+            <textarea id="inquiry-message" name="message" rows="5" maxlength="3000" required
+              aria-describedby="inquiry-help"></textarea>
+            <p id="inquiry-help">Include your goals and timeline, if known. Please do not include confidential information.</p>
+          </div>
+          <label class="inquiry-consent">
+            <input type="checkbox" name="contact-consent" value="yes" required>
+            <span>I agree that AIsist Studio may contact me about this inquiry. (required)</span>
+          </label>
+          <input type="hidden" name="consent-version" value="inquiry-v1">
+          <p class="inquiry-privacy">Your contact details will be used to respond to your inquiry.</p>
+          <button class="button button-paper" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
+        </form>
       </div>
     </section>
   </main>
